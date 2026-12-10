@@ -1,0 +1,19 @@
+# CLAUDE.md
+
+horibee: GitHub 조직 horilab의 드론 레포. 방 안을 나는 작은 드론을 만들고, 옆 폴더의 horibot 팔(`../horibot`, github.com/horilab/horibot)과 데이터를 주고받으며 함께 일하게 하는 것을 목표로 한다. 문서는 모두 한국어로 쓴다.
+
+자리 잡을 때까지는 jenga 레포(`../jenga`)에서 연 세션이 이 레포도 맡아 논의하고 문서를 고친다 (2026-12-10 사용자). 이 레포에서 따로 세션을 여는 것은 그 뒤다.
+
+## 세션을 시작하면
+
+1. [docs/intent.md](docs/intent.md)를 읽는다. 사용자의 의도다. 설계와 검토는 먼저 이 문서와 맞는지 본다.
+2. [docs/status.md](docs/status.md)를 읽고 지금 단계와 다음 할 일을 확인한다. "더 논의할 것"이 남아 있으면 그것부터 사용자와 이야기한다.
+3. horibot의 [CLAUDE.md](../horibot/CLAUDE.md)를 읽는다. 이 레포도 그 "작업 방식"과 "문서 쓰는 법"을 따르고, 다른 것만 아래에 적는다.
+
+## 이 레포만의 규칙
+
+아직 없다. 정하면 여기에 적는다.
+
+## 문서 쓰는 법
+
+horibot과 같다 ([conventions.md](../horibot/docs/conventions.md)): 결정, 근거, 사실만 쓰고, 정보는 한 곳에만 쓰고 다른 곳에서는 링크하며, 지금 유효한 것만 둔다. 결정 기록은 `docs/decisions/NNNN-영어-제목.md`이고 번호는 이 레포에서 0001부터 센다. 문서에서 horibot 문서는 GitHub 주소로 링크한다 (`https://github.com/horilab/horibot/blob/main/docs/...`).

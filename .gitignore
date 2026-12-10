@@ -1,0 +1,13 @@
+# 공개하지 않는 개인 자료
+docs-local/
+
+# Claude Code 개인 설정
+.claude/settings.local.json
+
+# 생성물
+build/
+
+# 기록, 데이터셋, 모델 (git에서 뺀다)
+records/
+datasets/
+models/
