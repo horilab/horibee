@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-horibee: GitHub 조직 horilab의 드론 레포. 방 안을 나는 작은 드론을 만들고, 옆 폴더의 horibot 팔(`../horibot`, github.com/horilab/horibot)과 데이터를 주고받으며 함께 일하게 하는 것을 목표로 한다. 문서는 모두 한국어로 쓴다.
+horibee: GitHub 조직 horilab의 드론 레포. 방 안을 나는 작은 드론에 카메라를 달아 SLAM으로 집 전체 지도를 만드는 것을 목표로 한다. 옆 폴더의 horibot 팔(`../horibot`, github.com/horilab/horibot)과 데이터를 주고받는다. 문서는 모두 한국어로 쓴다.
 
 이 레포는 이 레포에서 연 세션이 맡는다. jenga 세션은 맡지 않는다 (2026-12-22 사용자).
 
@@ -9,12 +9,14 @@ RC카 레포 horicar(`../horicar`)도 자리 잡을 때까지 이 레포에서 �
 ## 세션을 시작하면
 
 1. [docs/intent.md](docs/intent.md)를 읽는다. 사용자의 의도다. 설계와 검토는 먼저 이 문서와 맞는지 본다.
-2. [docs/status.md](docs/status.md)를 읽고 지금 단계와 다음 할 일을 확인한다. "더 논의할 것"이 남아 있으면 그것부터 사용자와 이야기한다.
+2. [docs/status.md](docs/status.md)를 읽고 지금 단계와 다음 할 일을 확인한다. 순서와 결과는 [docs/steps.md](docs/steps.md), 부품 사양과 배선은 [docs/design.md](docs/design.md)에 있다. "더 논의할 것" 가운데 지금 단계를 막는 것이 있으면 그것부터 사용자와 이야기한다.
 3. horibot의 [CLAUDE.md](../horibot/CLAUDE.md)를 읽는다. 이 레포도 그 "작업 방식"과 "문서 쓰는 법"을 따르고, 다른 것만 아래에 적는다.
 
 ## 이 레포만의 규칙
 
-아직 없다. 정하면 여기에 적는다.
+- 사용자가 실물로 하는 일은 [docs/steps.md](docs/steps.md)의 순서대로 한 걸음씩 안내한다. 값이나 사진을 받으면 그 단계의 결과 표를 채우고, 합격인지와 다음 걸음을 말한다.
+- 결과가 설계의 값을 바꾸면 [docs/design.md](docs/design.md)의 그 값도 고친다.
+- 사진과 영상 파일은 `records/`에 둔다 (git에서 뺀다).
 
 ## 문서 쓰는 법
 
