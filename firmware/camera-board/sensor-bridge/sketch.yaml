@@ -1,0 +1,10 @@
+# 보드 설정과 판을 못 박는다. 처음 빌드할 때 이 판을 내려받는다.
+profiles:
+  s3bat:
+    fqbn: m5stack:esp32:m5stack_stamp_s3bat:USBMode=default,CDCOnBoot=cdc
+    platforms:
+      - platform: m5stack:esp32 (3.3.10)
+        platform_index_url: https://static-cdn.m5stack.com/resource/arduino/package_m5stack_index.json
+    libraries:
+      - M5PM1 (1.0.7)
+default_profile: s3bat

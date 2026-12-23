@@ -87,7 +87,8 @@ MicoAir MTF-02. 바닥 무늬가 지나간 양(광류)과 바닥까지 거리를
 - **8 cm 아래에서는 광류가 없다.** 뜨고 내리는 순간은 광류 없이 지난다.
 - 광류는 밀린 양이 쌓여 천천히 비켜난다. 집 안의 정확한 자리는 SLAM이 맡는다.
 - 단자(SH1.0 4핀)는 렌즈를 마주 보고 글씨를 바로 놓았을 때 오른쪽이고, 위에서부터 Tx · Rx · 5V · GND다. 이때 위가 앞이다 (ArduPilot, PX4 기준) [확인: MTF].
-- 값의 꼴은 다섯 가지를 고를 수 있고 처음에는 AUTO다. 우리 코드에는 Micolink가 맞다: 거리(mm)와 광류(1 m 높이로 셈한 cm/s)를 준다. 실제 속도는 광류 × 높이(m)다 [확인: MIC]. AUTO가 비행 컨트롤러 없이 무엇을 보내는지는 모른다. 바꾸는 것은 PC 프로그램 MicoAssistant로 한다 [확인: MTF].
+- 값의 꼴은 다섯 가지를 고를 수 있고 처음에는 AUTO다 [확인: MTF]. 우리 코드에는 Micolink가 맞다: 거리(mm)와 광류(1 m 높이로 셈한 cm/s)를 준다. 실제 속도는 광류 × 높이(m)다 [확인: MIC]. AUTO가 비행 컨트롤러 없이 무엇을 보내는지는 모른다: [steps 4-2](steps.md#4-2-바닥-센서-값-보기)에서 본다.
+- 설정을 바꾸고 값을 눈으로 보는 도구는 센서 회사의 웹 페이지 [MicoAssistant](https://micoair.com/assistant/)다. Chrome이나 Edge에서 연다. 센서에는 USB가 없어서 PC와 센서 사이에 USB-시리얼 변환이 있어야 하고 [확인: MA], 카메라 보드가 그 일을 한다. 이 페이지는 1초마다 Micolink의 심장박동(종류 0x01)을 보내 센서를 찾는다 [확인: 페이지 1.0.9의 코드].
 
 ## 4. 배선
 
@@ -142,9 +143,10 @@ MicoAir MTF-02. 바닥 무늬가 지나간 양(광류)과 바닥까지 거리를
 | 어디 | 무엇으로 | 넣는 법 | 시작점 |
 |---|---|---|---|
 | 드론 보드 | MicroPython `.py` | USB로 복사 (`mpremote`). 켜면 `main.py`가 돈다 | 공식 와이파이 예제 [확인: EX] |
-| 카메라 보드 | C++ (Arduino) | PC에서 만들어 USB로 넣는다 (`arduino-cli`, 보드 `M5StampS3Bat`, 보드 패키지 3.3.8 이상) | M5Stack의 Cam3660 예제 [확인: M5E], 전원 칩 라이브러리 M5PM1 |
+| 카메라 보드 | C++ (Arduino) | PC에서 만들어 USB로 넣는다 (`arduino-cli`. 보드와 라이브러리의 판은 프로그램마다 `sketch.yaml`에 있다) | M5Stack의 Cam3660 예제 [확인: M5E], 전원 칩 라이브러리 M5PM1 |
 | PC | Python (uv) | | |
 
+- **있는 프로그램.** [firmware/camera-board/sensor-bridge](../firmware/camera-board/sensor-bridge/sensor-bridge.ino): 카메라 보드가 센서를 켜고 값을 USB로 넘긴다 (steps 4-2). [tools/sensor_log.py](../tools/sensor_log.py): 그 값을 PC에서 몇 초 받아 요약한다. 카메라 보드를 드론에 단 뒤의 프로그램은 센서를 켜고 읽는 부분을 이어 쓴다.
 - **`drone` 모듈** [확인: PD]: `take_off(distance)`(30 ~ 2000 cm), `landing()`, `stop()`, `control(rol, pit, yaw, thr)`(각 -100 ~ 100), `read_states()`(기울기 0.01°, 스틱 값, 배터리 10 mV, 높이 cm). 모터가 얼마나 세게 도는지는 읽을 수 없다. 바깥 센서를 받거나 제자리를 지키는 기능도 없다.
 - **제자리 지키기 (안).** 센서 값을 우리 MicroPython이 받아 밀린 반대로 `control()`에 넣는다. 높이도 기압계 대신 센서의 거리로 바로잡는다. 닫힌 공식 펌웨어 위에서 모자라면 균형 잡기까지 우리 펌웨어로 바꾼다: 회로도가 공개돼 있고, 공식 펌웨어로 되돌릴 수 있다.
 - **와이파이.** 공식 예제는 드론이 자기 와이파이(`pyDrone`)를 열고 PC가 거기 붙는다 (UDP 2390, 50 ms마다) [확인: EX]. 우리는 드론, 카메라 보드, PC를 모두 집 공유기에 붙인다.
@@ -191,3 +193,4 @@ MicoAir MTF-02. 바닥 무늬가 지나간 양(광류)과 바닥까지 거리를
 | M5E | Cam3660 Arduino 예제와 그 기록: https://docs.m5stack.com/en/arduino/projects/stamp/stamp_addon_cam3660 |
 | MTF | MTF-02 설명서: https://micoair.com/en/docs/sensors/sensors/mtf-02-02p-sensors |
 | MIC | Micolink: https://micoair.com/en/docs/sensors/micolink |
+| MA | MicoAssistant 설명서: https://micoair.com/en/docs/software-tutorial/micoassistant-guide |

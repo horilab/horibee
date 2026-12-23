@@ -1,0 +1,9 @@
+# arduino-cli 설정. 경로가 레포 맨 위 폴더부터라서 거기서 돌린다.
+# 보드 패키지를 git에서 뺀 tools/local/에 두어, PC에 깔린 Arduino와 섞이지 않게 한다.
+board_manager:
+  additional_urls:
+    - https://static-cdn.m5stack.com/resource/arduino/package_m5stack_index.json
+directories:
+  data: tools/local/arduino
+  downloads: tools/local/arduino/staging
+  user: tools/local/arduino/user

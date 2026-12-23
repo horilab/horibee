@@ -15,6 +15,15 @@
 | [bom.md](docs/bom.md) | 부품표 |
 | [decisions/](docs/decisions/) | 결정 기록 |
 
+## 폴더
+
+| 폴더 | 내용 |
+|---|---|
+| [docs/](docs/) | 문서 |
+| [firmware/](firmware/) | 보드에 올리는 프로그램 |
+| [tools/](tools/) | PC에서 돌리는 짧은 도구 |
+| [tests/](tests/) | 도구의 시험 |
+
 문서·코드·테스트·git 규칙은 horibot의 [conventions.md](https://github.com/horilab/horibot/blob/main/docs/conventions.md)를 따른다. 이 레포만의 것은 [CLAUDE.md](CLAUDE.md)에 있다.
 
 ## 라이선스

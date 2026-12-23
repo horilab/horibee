@@ -11,3 +11,12 @@ build/
 records/
 datasets/
 models/
+
+# 이 PC에 받아 둔 도구 (arduino-cli와 보드 패키지)
+tools/local/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

@@ -17,6 +17,17 @@ RC카 레포 horicar(`../horicar`)도 자리 잡을 때까지 이 레포에서 �
 - 사용자가 실물로 하는 일은 [docs/steps.md](docs/steps.md)의 순서대로 한 걸음씩 안내한다. 값이나 사진을 받으면 그 단계의 결과 표를 채우고, 합격인지와 다음 걸음을 말한다.
 - 결과가 설계의 값을 바꾸면 [docs/design.md](docs/design.md)의 그 값도 고친다.
 - 사진과 영상 파일은 `records/`에 둔다 (git에서 뺀다).
+- 내려받은 도구는 `tools/local/`에 둔다 (git에서 뺀다). PC에 깔린 Arduino는 OpenRB-150용이라 건드리지 않는다.
+
+## 자주 쓰는 명령
+
+레포 맨 위 폴더에서 돌린다.
+
+- 카메라 보드 프로그램 만들기: `tools/local/arduino-cli/arduino-cli.exe --config-file firmware/arduino-cli.yaml compile firmware/camera-board/sensor-bridge`
+- 넣기: 사용자가 `PWR-BTN`을 초록 불이 켜질 때까지 눌러 프로그램 받는 상태로 둔 뒤, 같은 앞부분에 `board list`로 포트를 찾고 `upload -p <포트> firmware/camera-board/sensor-bridge`로 넣는다.
+- 새 PC에서는 먼저 [arduino-cli 1.6.1](https://github.com/arduino/arduino-cli/releases/tag/v1.6.1)의 압축을 `tools/local/arduino-cli/`에 푼다. 보드 패키지(내려받는 양 1.8 GB)는 처음 만들 때 저절로 받는다.
+- 바닥 센서 값 재기: `uv run tools/sensor_log.py <포트>`
+- 커밋 전 검사: `uvx ruff format tools tests`, `uvx ruff check tools tests`, `uv run --no-project --with pytest python -m pytest`, `uv run --no-project --with pyright --with pytest --with pyserial --with types-pyserial pyright`
 
 ## 문서 쓰는 법
 

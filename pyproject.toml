@@ -1,0 +1,19 @@
+# Python 도구 설정. 규칙은 horibot과 같다 (horibot의 docs/conventions.md).
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "RUF"]
+# E501: 한국어 글자 폭이 2로 세어져 길이 검사에서 뺀다. RUF001~003: ~ 같은 기호를 헷갈리는 문자로 잡는다.
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+include = ["tools", "tests"]
+exclude = ["tools/local"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]  # 시험이 tools/의 스크립트를 불러온다
