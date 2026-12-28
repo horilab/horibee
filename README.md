@@ -12,6 +12,7 @@
 | [status.md](docs/status.md) | 지금 단계, 할 일, 더 논의할 것 |
 | [intent.md](docs/intent.md) | 사용자의 의도 |
 | [design.md](docs/design.md) | 전체 그림: 부품 사양, 배선, 무게와 힘, 프로그램 |
+| [flight-firmware.md](docs/flight-firmware.md) | 드론에 든 공식 비행 펌웨어의 안쪽: 변수의 자리와 읽고 쓰는 법 |
 | [bom.md](docs/bom.md) | 부품표 |
 | [decisions/](docs/decisions/) | 결정 기록 |
 

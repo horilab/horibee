@@ -27,6 +27,7 @@ RC카 레포 horicar(`../horicar`)는 그 레포에서 연 세션이 맡는다 (
 - 넣기: 사용자가 `PWR-BTN`을 초록 불이 켜질 때까지 눌러 프로그램 받는 상태로 둔 뒤, 같은 앞부분에 `board list`로 포트를 찾고 `upload -p <포트> firmware/camera-board/sensor-bridge`로 넣는다.
 - 새 PC에서는 먼저 [arduino-cli 1.6.1](https://github.com/arduino/arduino-cli/releases/tag/v1.6.1)의 압축을 `tools/local/arduino-cli/`에 푼다. 보드 패키지(내려받는 양 1.8 GB)는 처음 만들 때 저절로 받는다.
 - 바닥 센서 값 재기: `uv run tools/sensor_log.py <포트>`
+- 드론에서 파일 하나 돌리기: `uvx mpremote connect <포트> resume run <파일>`. 배터리 플러그를 뺀 채 USB-C만 꽂는다. 켜질 때 모터가 하나씩 움찔하므로 프로펠러에서 손을 뗀다. 다시 켜기는 `uvx mpremote connect <포트> reset`이고, 9초쯤 기다린 뒤 쓴다.
 - 커밋 전 검사: `uvx ruff format tools tests`, `uvx ruff check tools tests`, `uv run --no-project --with pytest python -m pytest`, `uv run --no-project --with pyright --with pytest --with pyserial --with types-pyserial pyright`
 
 ## 문서 쓰는 법
