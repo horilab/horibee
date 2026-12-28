@@ -18,8 +18,9 @@ import csv
 import struct
 import time
 from dataclasses import asdict, dataclass
+from itertools import groupby
 from pathlib import Path
-from statistics import median
+from statistics import median, pstdev
 
 HEAD = 0xEF
 MSG_HEARTBEAT = 0x01
@@ -101,12 +102,21 @@ def summarize(readings: list[Reading]) -> str:
         values = [getattr(r, name) for r in readings]
         return f"가운데 {median(values):g}, {min(values)} ~ {max(values)}"
 
+    distances = [r.distance_mm for r in readings]
+    known = [d for d in distances if d]  # 0은 거리를 모른다는 뜻이다
+    wobble = f"{pstdev(known):.1f} mm" if known else "모름"
+    # 드론은 같은 값이 길게 이어지면 센서가 굳은 것으로 본다 (docs/height-fix.md). 멀쩡한 센서를
+    # 가만히 두었을 때 얼마나 이어지는지 알아야 그 횟수를 정한다.
+    longest = max(len(list(same)) for _, same in groupby(distances))
     span_ms = readings[-1].time_ms - readings[0].time_ms
     rate = f"1초에 {(len(readings) - 1) * 1000 / span_ms:.1f}번" if span_ms > 0 else "빠르기 모름"
     return "\n".join(
         [
             f"값 {len(readings)}번, {rate}",
             f"거리 (mm): {spread('distance_mm')}",
+            f"거리의 흔들림 (표준편차): {wobble}",
+            f"거리를 모른 것 (0): {len(distances) - len(known)}번, "
+            f"같은 거리가 이어진 가장 긴 횟수: {longest}번",
             f"광류 x (1 m에서 cm/s): {spread('flow_x_cm_s')}",
             f"광류 y (1 m에서 cm/s): {spread('flow_y_cm_s')}",
             f"광류 품질 (0 ~ 255): {spread('flow_quality')}",

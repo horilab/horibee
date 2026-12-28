@@ -65,3 +65,16 @@ def test_summary_uses_the_sensor_clock() -> None:
     text = summarize(readings)
     assert "값 51번, 1초에 50.0번" in text
     assert "거리 (mm): 가운데 625, 600 ~ 650" in text
+
+
+def test_summary_tells_wobble_and_repeats() -> None:
+    distances = [0, 0, 300, 300, 300, 302, 298, 300]
+    readings = [Reading(1000 + 20 * i, d, 200, 2, 1, 0, 0, 180, 1) for i, d in enumerate(distances)]
+    text = summarize(readings)
+    assert "흔들림 (표준편차): 1.2 mm" in text  # 모르는 값(0)은 빼고 셈한다
+    assert "거리를 모른 것 (0): 2번, 같은 거리가 이어진 가장 긴 횟수: 3번" in text
+
+
+def test_summary_without_any_known_distance() -> None:
+    readings = [Reading(1000 + 20 * i, 0, 0, 0, 0, 0, 0, 0, 0) for i in range(5)]
+    assert "흔들림 (표준편차): 모름" in summarize(readings)

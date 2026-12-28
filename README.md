@@ -13,6 +13,7 @@
 | [intent.md](docs/intent.md) | 사용자의 의도 |
 | [design.md](docs/design.md) | 전체 그림: 부품 사양, 배선, 무게와 힘, 프로그램 |
 | [flight-firmware.md](docs/flight-firmware.md) | 드론에 든 공식 비행 펌웨어의 안쪽: 변수의 자리와 읽고 쓰는 법 |
+| [height-fix.md](docs/height-fix.md) | 드론이 제 높이를 잘못 아는 것을 바닥 센서로 바로잡는 방법 |
 | [bom.md](docs/bom.md) | 부품표 |
 | [decisions/](docs/decisions/) | 결정 기록 |
 
